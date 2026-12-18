@@ -47,63 +47,6 @@ source setup.sh
 
 ## Usage
 
-### Quick Start
-
-Run a sanity check with a specific configuration:
-```bash
-./sanity-check.sh cnn        # For CNN model
-./sanity-check.sh transformer # For Transformer model
-```
-
-### Training
-
-Train a model using the main training script:
-```bash
-python train.py --config config/cnn.yaml
-```
-
-Or use the provided run script:
-```bash
-./run.sh train.py <log_dir> [checkpoint_path]
-```
-
-### Configuration
-
-The project uses YAML configuration files located in the `config/` directory:
-- `cnn.yaml`: Configuration for the 3D CNN model
-- `transformer.yaml`: Configuration for the Transformer model
-
-Key configuration sections:
-- `seed_everything`: Random seed for reproducibility
-- `model`: Model architecture and hyperparameters
-- `data`: Dataset paths and preprocessing options
-- `trainer`: PyTorch Lightning trainer settings (epochs, accelerator, devices, etc.)
-
-Example configuration structure:
-```yaml
-seed_everything: 1234
-model:
-  class_path: me0.modules.cnn.modelmodule.ModelModule
-  init_args:
-    model:
-      class_path: me0.modules.cnn.model.ME0SegCNN3d
-      init_args:
-        in_channels: 3
-        out_channels: 1
-        hidden_channels_list: [2, 4, 2]
-        kernel_size: [3, 3, 7]
-        activation: GELU
-    criterion:
-      class_path: me0.losses.ME0BCELoss
-      init_args:
-        pos_weight: 72.15
-        reduction: mean
-    optimizer_init:
-      class_path: torch.optim.AdamW
-      init_args:
-        lr: 3.0e-4
-```
-
 ### Jupyter Notebooks
 
 Explore the project through the example notebooks in the `examples/` directory:
